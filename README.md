@@ -1,20 +1,49 @@
+<div align="center">
+
 # GitHubReleaseUpdater
 
-[![.NET](https://github.com/coldhighsun/GitHubReleaseUpdater/actions/workflows/ci.yml/badge.svg)](https://github.com/coldhighsun/GitHubReleaseUpdater/actions/workflows/ci.yml)
+[![CI](https://github.com/coldhighsun/GitHubReleaseUpdater/actions/workflows/ci.yml/badge.svg)](https://github.com/coldhighsun/GitHubReleaseUpdater/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/coldhighsun/GitHubReleaseUpdater/branch/main/graph/badge.svg)](https://codecov.io/gh/coldhighsun/GitHubReleaseUpdater)
-[![NuGet](https://img.shields.io/nuget/v/GitHubReleaseUpdater.svg)](https://www.nuget.org/packages/GitHubReleaseUpdater)
-[![Pre-release](https://img.shields.io/nuget/vpre/GitHubReleaseUpdater.svg?label=pre-release)](https://www.nuget.org/packages/GitHubReleaseUpdater/absoluteLatest)
+[![NuGet](https://img.shields.io/nuget/v/GitHubReleaseUpdater.svg?label=nuget)](https://www.nuget.org/packages/GitHubReleaseUpdater)
 [![NuGet Downloads](https://img.shields.io/nuget/dt/GitHubReleaseUpdater.svg)](https://www.nuget.org/packages/GitHubReleaseUpdater)
-[![.NET Version](https://img.shields.io/badge/.NET-10-512BD4.svg)](https://dotnet.microsoft.com/download/dotnet/10.0)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Latest Release](https://img.shields.io/github/v/release/coldhighsun/GitHubReleaseUpdater)](https://github.com/coldhighsun/GitHubReleaseUpdater/releases/latest)
+[![Latest Pre-release](https://img.shields.io/github/v/release/coldhighsun/GitHubReleaseUpdater?include_prereleases&label=pre-release)](https://github.com/coldhighsun/GitHubReleaseUpdater/releases)
+[![Open Issues](https://img.shields.io/github/issues/coldhighsun/GitHubReleaseUpdater)](https://github.com/coldhighsun/GitHubReleaseUpdater/issues)
+[![Open PRs](https://img.shields.io/github/issues-pr/coldhighsun/GitHubReleaseUpdater)](https://github.com/coldhighsun/GitHubReleaseUpdater/pulls)
+[![Last Commit](https://img.shields.io/github/last-commit/coldhighsun/GitHubReleaseUpdater)](https://github.com/coldhighsun/GitHubReleaseUpdater/commits/main)
+[![GitHub Stars](https://img.shields.io/github/stars/coldhighsun/GitHubReleaseUpdater?style=flat)](https://github.com/coldhighsun/GitHubReleaseUpdater/stargazers)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/coldhighsun/GitHubReleaseUpdater/blob/main/LICENSE)
+[![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/)
 
-English | [中文](README.zh-CN.md)
+English | [简体中文](https://github.com/coldhighsun/GitHubReleaseUpdater/blob/main/README.zh-CN.md) | [繁體中文](https://github.com/coldhighsun/GitHubReleaseUpdater/blob/main/README.zh-TW.md)
+
+</div>
+
+---
 
 A dependency-free .NET 10 library that turns GitHub Releases into an update source: **check for a newer version → pick an asset → download with progress → verify SHA‑256 → (optionally) launch the installer**.
 
 Works with github.com and GitHub Enterprise Server, anonymously or with a token (private repositories / higher rate limits). It deliberately does **not** extract archives, replace files or restart the app — that is up to the caller (or the installer you launch).
 
 See [CHANGELOG.md](CHANGELOG.md) for release notes and breaking changes.
+
+## Projects
+
+| Project | Description |
+|---|---|
+| `src/GitHubReleaseUpdater` | NuGet library |
+| `samples/GitHubReleaseUpdater.Cli` | Console sample: check and download |
+| `tests/GitHubReleaseUpdater.Tests` | Unit tests (HTTP stubs only, no network) |
+
+## Installation
+
+```bash
+dotnet add package GitHubReleaseUpdater
+```
+
+## Requirements
+
+.NET 10 or later.
 
 ## Quick start
 
@@ -198,6 +227,8 @@ dotnet build
 dotnet test      # HTTP stubs only, no network
 dotnet pack src/GitHubReleaseUpdater -c Release
 ```
+
+`dotnet test` runs via [Microsoft.Testing.Platform](https://aka.ms/testingplatform) (MTP), configured in `global.json`.
 
 ## License
 
